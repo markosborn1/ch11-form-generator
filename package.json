@@ -1,0 +1,36 @@
+# Chapter 11 Auto-Form Generator
+
+## What this is
+A local web app that ingests any financial document (PDF, Excel, CSV, images, text) and automatically generates all required Chapter 11 small business debtor forms: Official Forms 206A/B, 206D, 206E/F, 206G, 206Sum, Form 207 (SOFA), and Monthly Operating Reports.
+
+No manual data entry. Upload documents → AI extracts all data → all 7 forms generated.
+
+## How to run
+
+```bash
+npm install
+npm start
+```
+
+Then open http://localhost:3000
+
+## How to use
+1. Open the app in your browser
+2. Drop any financial documents onto the upload zone (PDF, Excel, CSV, Word, images, QuickBooks exports — anything)
+3. Click "Extract data from documents" — the backend reads every file and maps data to all form fields
+4. Review the extracted data cards (green = found, amber = partial, red = missing)
+5. Click "Generate all forms" — all 7 form drafts are generated in parallel
+6. Use the AI chat sidebar to ask questions, request edits, or flag issues
+
+## Architecture
+- `server.js` — Express server, file upload endpoint, Anthropic API calls (uses ANTHROPIC_API_KEY from env)
+- `public/index.html` — Single-page frontend (upload, extraction review, form output, AI chat)
+- `uploads/` — Temp directory for uploaded files (auto-cleared after processing)
+
+## API key
+The server uses `process.env.ANTHROPIC_API_KEY`. Claude Code sets this automatically.
+If running outside Claude Code: `export ANTHROPIC_API_KEY=sk-ant-...`
+
+## Notes for attorney / paralegal review
+All generated form drafts include a "DRAFT — REQUIRES ATTORNEY REVIEW BEFORE FILING" footer.
+Dollar amounts are highlighted green; [DATA NEEDED] markers flag missing required fields.
